@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Player</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: "clash";
+        src: url(./ClashDisplay-Variable.ttf);
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        appearance: none;
+        height: 10px;
+        width: 10px;
+        border-radius: 9999px;
+        background-color: #22c55e; /* Tailwind green-500 */
+        cursor: pointer;
+        margin-top: -0px; /* align with track */
+        border: none;
+      }
+
+      input[type="range"]::-moz-range-thumb {
+        height: 12px;
+        width: 12px;
+        border-radius: 9999px;
+        background-color: #22c55e;
+        cursor: pointer;
+        border: none;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[#333] text-white flex items-center justify-center min-h-screen p-4"
+  >
+    <div class="bg-[#222] rounded-xl p-4 max-w-sm w-fit shadow-lg">
+      <!-- Cover Image -->
+      <div class="mb-4">
+        <img
+          src=""
+          alt="Album Cover"
+          class="rounded-lg w-fit h-80 object-contain"
+          id="coverImage"
+        />
+      </div>
+
+      <!-- Song Info -->
+      <div class="text-center">
+        <h2
+          class="text-2xl font-medium font-[clash] text-left"
+          id="songTitle"
+        ></h2>
+        <p
+          class="text-sm text-gray-400 text-left font-[clash] font-normal"
+          id="songArtist"
+        ></p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="">
+        <input
+          type="range"
+          id="progressBar"
+          value="0"
+          class="w-full h-[2px] bg-gray-600 rounded-lg appearance-none cursor-pointer"
+        />
+
+        <div
+          class="flex justify-between text-xs text-gray-400 mt-1 font-[clash]"
+        >
+          <span id="currentTime"></span>
+          <span id="duration"></span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center justify-center gap-6">
+        <button id="prevBtn" class="text-white hover:text-gray-400"><i class="ri-skip-left-line"></i></button>
+        <button
+          id="playPauseBtn"
+          class="text-3xl text-white hover:text-gray-400"
+        >
+          <i class="ri-pause-circle-fill"></i>
+        </button>
+        <button id="nextBtn" class="text-white hover:text-gray-400"><i class="ri-skip-right-line"></i></button>
+      </div>
+
+      <!-- Volume -->
+      <div class="mt-4 flex items-center gap-3">
+        <span class="volIcon">
+          <i class="ri-volume-down-fill"></i>
+        </span>
+        <input
+          type="range"
+          id="volumeControl"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.5"
+          class="w-full h-[2px] bg-gray-600 rounded-lg appearance-none cursor-pointer"
+        />
+      </div>
+      <audio id="audio"></audio>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
